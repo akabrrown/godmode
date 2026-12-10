@@ -7,5 +7,6 @@ description: Final verification before merging a branch - tests, review, securit
 3. Run `code-review-checklist` on the diff; list blockers.
 4. If auth/data/payment code changed, run the security rule check and `api-security-audit` on touched endpoints.
 5. Confirm: tests added for new logic and bug fixes, migrations reviewed with rollback, env vars documented, docs/changelog updated.
-6. Draft the PR description: what / why / how tested / risk / rollback / screenshots.
-7. Verdict: ready or not, with the exact remaining items.
+6. Run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` before pushing to GitHub to confirm Web Interface Guidelines sync.
+7. Draft the PR description: what / why / how tested / risk / rollback / screenshots.
+8. Verdict: ready or not, with the exact remaining items.

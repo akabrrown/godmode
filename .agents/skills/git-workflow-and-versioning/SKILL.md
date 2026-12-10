@@ -348,6 +348,10 @@ For every commit:
 - [ ] No formatting-only changes mixed with behavior changes
 - [ ] `.gitignore` covers standard exclusions
 
+Before any push to GitHub (`git push`):
+
+- [ ] Run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` to confirm/sync `web-design-guidelines` before pushing.
+
 For every release (anything with consumers):
 
 - [ ] The version bump matches the change: breaking → major, additive → minor, fix → patch

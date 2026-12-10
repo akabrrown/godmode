@@ -1,11 +1,11 @@
 ---
-description: Run the 7-phase design review (WCAG AA, 5 viewports, interaction flows, console health) on a page or URL
+description: Run the 7-phase design review (Web Interface Guidelines MUST/SHOULD/NEVER, APCA & WCAG 2.2, 5 viewports, interaction flows, performance, console health) on a page or URL
 argument-hint: [url-or-file] [optional focus, e.g. "mobile nav" or "checkout flow"]
 ---
 
 # /design-review
 
-Perform an evidence-based, 7-phase design review on the target UI before calling work complete.
+Perform an evidence-based, 7-phase design review on the target UI before calling work complete, enforcing all rules in `web-design-guidelines` and `ui-ux-design.md`.
 
 ## Inputs
 - **Target URL or File:** `$1` (e.g. `http://localhost:3000/pricing` or `src/app/page.tsx`)
@@ -17,56 +17,52 @@ If no target is given, ask for the dev-server URL or file path, or run `node scr
 
 ## The 7-Phase Execution Protocol
 
-### Phase 0: Baseline Setup
-- Render at 1440×900 in a browser or test runner.
-- Check immediate console output: 0 errors, 0 hydration mismatches, 0 failed assets.
+### Phase 0: Baseline Setup & Hydration
+- Render at 1440×900 in a browser or test runner (disable browser extensions that skew runtime).
+- Check immediate console output: 0 errors, 0 hydration mismatches (guard date/time rendering; inputs with `value` have `onChange` or use `defaultValue`), 0 failed assets.
+- Verify `<title>` matches current context, `<meta name="theme-color">` matches background, and `color-scheme: dark` on `<html>` for dark themes.
 
-### Phase 1: Interaction & Flow Verification
-- Exercise primary user journey: click buttons, open menus/modals, submit forms (valid & invalid).
-- Confirm all states exist and differ: Default, Hover, Focus, Active, Disabled, Loading, Empty, Error.
-- Confirm destructive actions are guarded and cancellable interactions preserve state.
+### Phase 1: Interactions, Forms, State & Touch/Drag
+- **Keyboard (WAI-ARIA APG):** Full keyboard support; visible, unobscured `:focus-visible`/`:focus-within` rings (sticky/fixed elements never cover focus); trap/move/return focus properly; NEVER `outline: none` without visible focus replacement.
+- **Targets & Input:** Hit target ≥24px (mobile ≥44px); mobile `<input>` font-size ≥16px; `touch-action: manipulation`; NEVER disable zoom (`user-scalable=no`, `maximum-scale=1`).
+- **Forms:** Never block paste; loading buttons keep original label + spinner; Enter submits input (⌘/Ctrl+Enter in `<textarea>`), guarded against IME composition; errors inline next to fields & submit focuses first error; `autocomplete`, meaningful `name`, correct `type`/`inputmode`; label+control share hit target; warn on unsaved changes.
+- **State & Navigation:** URL reflects filters/tabs/pagination; Back/Forward restores scroll; links use `<a>`/`<Link>` (NEVER `<div onClick>`).
+- **Feedback & Touch/Drag:** Confirm destructive actions or provide Undo window; polite `aria-live` for toasts; `overscroll-behavior: contain` in modals/drawers; `@media (pointer: fine)` for `overscroll-behavior: none`; during drag disable selection and set `inert`; keyboard/click alternative for gestures.
 
-### Phase 2: Responsive Viewport Matrix
-- Audit 5 distinct tiers:
-  1. **375px (Mobile)**: Tap targets ≥ 44×44px, no horizontal scroll, collapsed mobile navigation.
-  2. **768px (Tablet)**: Grid reflow, appropriate gutter spacing.
-  3. **1024px (Laptop)**: Readable font scaling, proper density.
-  4. **1440px (Desktop)**: Primary baseline layout.
-  5. **1920px (Wide)**: Max-width containers prevent awkward line stretching (>80 chars).
+### Phase 2: Responsive Viewport Matrix & Layout
+- Audit across viewports: **375px (Mobile)**, **768px (Tablet)**, **1024px (Laptop)**, **1440px (Desktop)**, and **1920px / 50% zoom (Ultra-Wide)**.
+- Respect `env(safe-area-inset-*)`; avoid unwanted horizontal/vertical scrollbars; optical alignment; icon/text lockup balance; flex/grid over JS layout measurement.
 
-### Phase 3: Visual Polish & Token Discipline
-- Spacing rhythm (strict 4px / 8px scale).
-- Cohesive typography hierarchy (max 2 font families).
-- Consistent corner radii and elevation shadows.
-- Zero AI slop tells (no gratuitous purple gradient fills, no generic emojis as icons).
+### Phase 3: Visual Polish, Animation & Dark Mode
+- **Design:** Layered shadows, crisp semi-transparent borders, concentric nested radii (`child ≤ parent`), hue-consistent borders/shadows/text, accessible color-blind-friendly charts, native `<select>` explicit `background-color`/`color` (Windows fix), avoid dark gradient banding.
+- **Animation:** Honor `prefers-reduced-motion`; animate compositor-friendly props (`transform`, `opacity`) only; NEVER animate layout props (`top`, `left`, `width`, `height`) or use `transition: all`; SVG transforms on `<g>` with `transform-box: fill-box`; pause/stop/hide controls for autoplay motion >5s; zero AI slop tells.
 
-### Phase 4: Accessibility (WCAG 2.1 AA)
-- Tab sequence: visible focus ring, logical DOM order, zero keyboard traps.
-- Contrast ratio: ≥ 4.5:1 for body text, ≥ 3:1 for large text and UI components.
-- Screen readers: ARIA labels on icon buttons, semantic heading levels (`h1` → `h2` → `h3`), landmark tags (`header`, `nav`, `main`, `footer`).
-- `prefers-reduced-motion` respected (no jarring auto-playing transitions).
+### Phase 4: Content & Accessibility
+- **Contrast:** Prefer [APCA](https://apcacontrast.com/) over WCAG 2; increase contrast on `:hover`/`:active`/`:focus`.
+- **Semantics & Copy:** Skip-to-content link, `scroll-margin-top` on headings, hierarchical `<h1>`–`<h6>`, native semantics before ARIA, descriptive `aria-label` on icon-only buttons, `aria-hidden` on decorative elements, non-color-only status cues.
+- **Formatting:** Curly quotes (`“ ”`), `…` character, `tabular-nums` on numbers, `Intl.DateTimeFormat`/`Intl.NumberFormat`, `translate="no"` on brand/code tokens, non-breaking spaces (`10&nbsp;MB`, `⌘&nbsp;K`).
 
-### Phase 5: Robustness & Boundary Stress
-- Test extreme text strings (German words, long email addresses) — text must wrap without clipping.
-- Chip and badge overflow: use wrapping or accessible `+n` disclosures.
-- IME composition: Enter key in forms must not trigger submit while composing CJK characters.
+### Phase 5: Content Handling & Boundary Stress
+- Text containers handle overflow (`truncate`, `line-clamp-*`, `break-words`); flex children use `min-w-0` to allow truncation.
+- Skeletons mirror final content; empty/sparse/dense/error states handled with no dead ends or broken UI for empty strings/arrays.
 
-### Phase 6: Console, Performance & Health
-- 0 network 404s, layout shift (CLS < 0.1), payload size within budget.
+### Phase 6: Performance & Health
+- Profile with CPU/network throttling; verify re-render discipline (React DevTools/React Scan) and batched DOM reads/writes; mutations target `<500ms`.
+- Virtualize lists `>50` items; preload above-fold images & critical fonts (`font-display: swap`); `<link rel="preconnect">` for CDNs; explicit dimensions (`CLS < 0.1`); `<video autoplay muted loop playsinline>` (with Safari H.264 `<picture>`/`prefers-reduced-motion` fallback) over animated GIFs.
 
 ---
 
 ## Output Report Structure
 
-Rank all findings strictly by severity:
+Rank all findings in terse `file:line` format strictly by severity:
 ```markdown
 ## Design Review — [Page/URL]
-**Verdict:** [Ship / Ship with fixes / Needs work] | Viewports: 375, 768, 1024, 1440, 1920
+**Verdict:** [Ship / Ship with fixes / Needs work] | Viewports: 375, 768, 1024, 1440, 1920 (50% zoom)
 
-### Blockers (Must fix before merge — breaks usability or fails WCAG AA)
-- [Observation] → [Why it fails] → [Fix] · Evidence: [Console/Screenshot]
+### Blockers (Must fix before merge — violates MUST/NEVER or fails APCA/WCAG)
+- `file:line` — [Observation] → [Rule violated] → [Fix] · Evidence: [Console/Screenshot]
 
-### High (Significant polish defect)
+### High (SHOULD violations / Significant polish defect)
 - ...
 
 ### Medium (Noticeable improvement)

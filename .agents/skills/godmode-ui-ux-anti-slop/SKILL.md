@@ -56,6 +56,7 @@ python .agents/skills/ui-ux-pro-max/scripts/search.py "<product_type> <industry>
 - **Chips & Badges:** Collections must wrap or provide an operable `+n` disclosure. Truncated labels must have accessible full-value tooltips/dialogs.
 - **Micro-Interactions:** Rapid clicks may cancel animations, but final semantic state, focus, and content must remain completely accurate.
 - **Forms & Inputs:** Clear fixed errors in real time, preserve user inputs across errors, provide unsaved-change warnings, and guard Enter submission against IME composition.
+- **Web Interface Guidelines (`web-design-guidelines`):** Enforce the full MUST/SHOULD/NEVER checklist covering Keyboard (WAI-ARIA APG, `:focus-visible`), Targets (≥24px / mobile ≥44px, `touch-action: manipulation`, ≥16px mobile input font), State in URL, Animation (compositor-only `transform`/`opacity`, `prefers-reduced-motion`, `<g>` `transform-box: fill-box`), Layout (`env(safe-area-inset-*)`, `min-w-0` flex truncation), Accessibility (APCA contrast, `tabular-nums`, `Intl.*`, native semantics), Performance (`>50` list virtualization, `<500ms` mutations, explicit dimensions), Dark Mode (`color-scheme: dark`, Windows `<select>` colors), and Hydration safety.
 
 ---
 

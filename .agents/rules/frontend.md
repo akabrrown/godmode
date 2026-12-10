@@ -29,10 +29,11 @@ description: Frontend standards, UI/UX Pro Max v2.0 anti-slop rules, and respons
 - **Unsaved Changes**: Warn users before navigating away from dirty forms. Keep focus inside modal dialogs.
 - **IME Composition Safety**: In search fields and form textareas, never trigger submit on Enter while Japanese, Chinese, or Korean IME composition is active (`if (e.isComposing || e.keyCode === 229) return;`).
 
-## 5. Accessibility (WCAG 2.1 AA Required)
-- **Contrast**: Text contrast ratio ≥ 4.5:1 (normal text) and ≥ 3:1 (large text / UI controls).
-- **Keyboard Path**: Unbroken logical tab index, visible focus ring (`ring-2 ring-offset-2`), no keyboard traps.
-- **Screen Readers**: ARIA labels on icon buttons, semantic heading hierarchy (`h1` → `h2` → `h3`), landmarks (`header`, `nav`, `main`, `footer`).
+## 5. Accessibility & Web Interface Guidelines (MUST / SHOULD / NEVER)
+- **Strict Enforcement**: Follow all `MUST` / `SHOULD` / `NEVER` directives in `.agents/skills/web-design-guidelines/SKILL.md` and `.agents/rules/ui-ux-design.md` (Keyboard APG, `:focus-visible`, targets ≥24px/44px, ≥16px mobile input font, `touch-action: manipulation`, compositor-only animations, `prefers-reduced-motion`, APCA contrast, `min-w-0` flex truncation, `>50` list virtualization, `color-scheme: dark`, Windows `<select>` colors, hydration-safe inputs/dates).
+- **Contrast**: Prefer APCA over WCAG 2; minimum WCAG 2.1 AA fallback (≥ 4.5:1 normal text, ≥ 3:1 large text/controls); increase contrast on `:hover`/`:active`/`:focus`.
+- **Keyboard Path**: Unbroken logical tab index, visible focus ring (`:focus-visible` / `:focus-within`), sticky elements never obscure focus, manage focus trap/move/return per APG.
+- **Screen Readers**: Descriptive `aria-label` on icon buttons, `aria-hidden` on decorative elements, native semantics before ARIA, semantic heading hierarchy (`h1`–`h6`) with `scroll-margin-top`, skip-to-content link.
 
 ## 6. Performance & Viewport Matrix
 - **Images/Fonts**: `next/image` with explicit width/height, modern formats (AVIF/WebP), responsive `sizes`, lazy below fold, priority for LCP. `next/font` with WOFF2 and `font-display: swap`.
