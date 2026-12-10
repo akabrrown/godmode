@@ -27,19 +27,26 @@ this workflow is a Thorough-tier operation by nature.
    copy, assets/metadata, git history, docs. Report every finding with
    file:line and severity.
 
-2. **Security** — explicitly load `security-hardening` and run
-   `/security-review` across every endpoint, form, and auth flow found in
-   the project. Include an `/idor-check` pass on every ID-based lookup.
+2. **Security & Universal RLS** — explicitly load `security-hardening`,
+   `security.md`, and `database.md`: run `/security-review` across every
+   endpoint, form, webhook (`HMAC-SHA256` raw-body + replay nonce/timestamp),
+   SSRF egress guard (RFC 1918 + `169.254.169.254`), JWKS/refresh-token
+   reuse revocation, and `/idor-check` on every ID lookup. Verify **Row-Level
+   Security (`ENABLE ROW LEVEL SECURITY`) is enabled on EVERY table** so users
+   can only read and edit their own data.
 
 3. **Defensive coding** — explicitly load `defensive-coding` and check
    every mutating endpoint (payments, bookings, orders, form submits) for
-   missing idempotency, race-condition exposure, and untested chaos
-   scenarios.
+   missing idempotency, race-condition exposure, locking/fencing tokens,
+   and untested chaos scenarios.
 
-4. **Production engineering** — explicitly load `production-engineering`
-   and review the database schema, caching, API design, and reliability
-   patterns (retries, timeouts, circuit breakers) actually present in the
-   code, not just assumed.
+4. **Production engineering, Scaling & Zero-Cost CPU** — explicitly load
+   `production-engineering`, `resilience-and-fault-tolerance`,
+   `distributed-database-scaling`, `network-transport-and-edge`, and
+   `zero-cost-cpu-optimization.md`: review schema, indexes (`EXPLAIN`),
+   N+1 elimination, connection pooling, caching/invalidation, Edge ISR/CDN
+   headers, circuit breakers, timeouts, exponential backoff + jitter,
+   rate limiting, DLQs, webhooks, and transport choices.
 
 5. **Backend/admin/database** — explicitly load `backend-admin-database`
    and check for schema-to-API-to-frontend mismatches: fields the DB has
@@ -47,53 +54,75 @@ this workflow is a Thorough-tier operation by nature.
    doesn't send, admin endpoints duplicating public logic instead of
    sharing it.
 
-6. **UI/UX design** — explicitly load `ui-ux-design` and run
-   `/design-fingerprint` against every distinct screen: cliché zones,
-   template heroes, stock theme residue, one-signature-detail check, plus
-   a `/retention-check` against the seven come-back factors.
+6. **UI/UX design & Web Interface Guidelines** — explicitly load
+   `ui-ux-design`, `ui-ux-design.md`, and `web-design-guidelines`
+   (`references/command.md`): run `/design-fingerprint` and the 7-phase
+   `/design-review` across every distinct screen (5 viewports + 50%
+   ultra-wide zoom, APCA contrast, targets `>=24px`/mobile `>=44px`,
+   `>=16px` mobile inputs, `:focus-visible`, compositor-only animations,
+   `prefers-reduced-motion`, `min-w-0` flex truncation, list virtualization
+   `>50` items, Dark Mode `color-scheme: dark`, Windows `<select>`, hydration
+   safety, all 5 UI states). Verify live runtime with `npx chrome-devtools-mcp@latest`
+   (`--isolated` via `browser-testing-with-devtools`).
 
 7. **Accessibility** — explicitly load `accessibility-chaos-testing` and
-   run `/a11y-audit` (static WCAG sweep) on every screen. If time/scope
-   allows, run the full `/a11y-chaos` walkthrough on the 2-3 most
-   critical user flows.
+   run `/a11y-audit` (static WCAG 2.2 / WAI-ARIA APG sweep) on every screen.
+   If time/scope allows, run the full `/a11y-chaos` walkthrough on the 2–3
+   most critical user flows.
 
 8. **i18n/l10n** (skip if the project is genuinely single-language with
    no planned expansion) — explicitly load `i18n-l10n-footprints` and run
    `/i18n-audit` for hardcoded strings, concatenated sentences, and
-   locale-unaware formatting.
+   locale-unaware formatting (`Intl.DateTimeFormat`, `Intl.NumberFormat`).
 
 9. **Offline/sync** (skip if the project has no offline-capable feature)
    — explicitly load `offline-sync-conflict-resolution` and run
    `/sync-audit` on any Service Worker/IndexedDB/local-first code.
 
-10. **Cost/billing** — explicitly load `cost-billing-footprints` and run
-    `/cost-audit` against every integration with a metered dependency
-    (payment processor, SMS/email provider, LLM API, cloud storage) and
-    every autoscaling/cron/background-worker config.
+10. **Cost/billing & Subscription Transparency** — explicitly load
+    `cost-billing-footprints` and `paywalls`: run `/cost-audit` against
+    every metered dependency (LLM APIs, storage, email/SMS, payment) and
+    autoscaling/cron config. If paid subscriptions exist, verify price,
+    renewal date, and how to cancel appear next to Subscribe buttons and
+    **one-tap Cancel** works in Settings.
 
-11. **Legal/compliance copy** (skip if the project has no privacy
-    policy/terms/consent flow) — explicitly load `legal-compliance-copy`
-    and run `/compliance-mismatch-check`.
+11. **Legal, Privacy & Consent Compliance (NEVER SKIP on user-facing apps)** —
+    explicitly load `legal-compliance-copy` and run `/compliance-mismatch-check`:
+    - Verify live `/privacy` and `/terms` pages exist, are linked on **Sign-Up
+      AND Settings**, and list every actual third-party service/SDK.
+    - Verify **zero analytics, pixels, or session replay** load or fire in
+      DevTools Network/Storage before tapping **Accept**, and that **Reject**
+      has equal one-tap prominence.
+    - Flag missing legal pages, tracking before consent, or template-code
+      mismatches as Blockers.
 
 12. **Admin/multi-role** (skip if single-role) — explicitly load
     `admin-multi-role` and run `/role-audit` for every role, confirming
     each role cannot access another role's restricted data.
 
-13. **Production readiness** — explicitly load `production-readiness-gate`
-    and produce the full scorecard (Security/Performance/Scalability/
-    Reliability/Maintainability/Testing/Observability/Cost/Accessibility/
-    SEO, each /10 with justification).
+13. **Cloud-Native Delivery, DevOps & SRE Readiness** — explicitly load
+    `cloud-native-iac-and-delivery`, `sre-incidents-and-postmortems`, and
+    `cloud-and-devops.md`: verify multi-stage non-root Docker, K8s
+    `startup`/`readiness`/`liveness` probes + `preStop` drain, Terraform/Helm
+    `--atomic` + `values.schema.json`, CI lockfile/SBOM/secret scans,
+    SLIs/SLOs/burn-rate alerts, and tested PITR backups against `RPO`/`RTO`.
 
-14. **Process integrity** — explicitly load `software-engineering-os` and
+14. **Production readiness & Launch QA** — explicitly load
+    `production-readiness-gate` and run `/launch-qa` (all 23 checks) plus
+    the full scorecard (Security/Performance/Scalability/Reliability/
+    Maintainability/Testing/Observability/Cost/Accessibility/SEO, each /10
+    with justification).
+
+15. **Process integrity** — explicitly load `software-engineering-os` and
     run `/self-review` against the whole project: were requirements
     actually understood at the time, or retrofitted after the fact? Is
     anything reported as "done" that was never actually verified? Flag
     any place a prior claim of completion wasn't backed by real
-    evidence (Verified vs. Assumed).
+    evidence (`[VERIFIED]` vs `[ASSUMED]`).
 
 ## Report format
 
-One consolidated report at the end, grouped by section 1–14:
+One consolidated report at the end, grouped by section 1–15:
 
 ```
 [SEVERITY] file:line — what was found — recommended fix
