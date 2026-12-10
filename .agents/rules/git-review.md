@@ -10,5 +10,5 @@ description: Apply when committing, branching, writing PR descriptions, resolvin
 - **Review order**: purpose and design -> correctness and edge cases -> security -> tests -> performance -> readability/style (automate style with lint/format; no nitpick debates).
 - **Feedback**: specific, kind, actionable; label severity (`blocker`, `suggestion`, `nit`, `question`); explain the why; praise good work. Authors respond to every comment; reviewers re-review changes.
 - **Bug fixes** ship with a failing-then-passing test. Docs and changelog updated with behavior changes.
-- **Pre-Push GitHub Gate**: Before any push to GitHub (`git push`), run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` to confirm/sync `web-design-guidelines`.
+- **Pre-Push GitHub Gate**: Before any push to GitHub (`git push`), run both `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` (sync/confirm Web Interface Guidelines) and `npx chrome-devtools-mcp@latest` (`--version` CLI confirmation, plus `--isolated` DevTools inspection on browser-facing changes).
 - **Release**: semver tags, GitHub Releases notes, deployment verified in prod, rollback path known.

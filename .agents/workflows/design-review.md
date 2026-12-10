@@ -11,7 +11,7 @@ Perform an evidence-based, 7-phase design review on the target UI before calling
 - **Target URL or File:** `$1` (e.g. `http://localhost:3000/pricing` or `src/app/page.tsx`)
 - **Optional Focus:** `$2` (e.g. "mobile navigation", "checkout modal", "dark mode contrast")
 
-If no target is given, ask for the dev-server URL or file path, or run `node scripts/design-audit.mjs` against the build output.
+If no target is given, ask for the dev-server URL or file path, or run `node scripts/design-audit.mjs` against the build output. Use `npx chrome-devtools-mcp@latest` (`--isolated` via `browser-testing-with-devtools`) for live browser, console, network, accessibility-tree, and performance trace verification.
 
 ---
 

@@ -95,7 +95,7 @@ Before emitting any final answer or completing a task, confirm:
 - [ ] Zero secrets or API keys exposed in client-visible code.
 - [ ] Would a senior engineer ship this today — and could they name which layer (unit/integration/E2E) actually verifies it?
 - [ ] All steps verified empirical log outputs, not assumed.
-- [ ] Before any push to GitHub (`git push`), run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` to confirm Web Interface Guidelines compliance.
+- [ ] Before any push to GitHub (`git push`), run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` and `npx chrome-devtools-mcp@latest` (`--version`, plus `--isolated` DevTools check for UI changes) to confirm Web Interface Guidelines and browser runtime compliance.
 
 ---
 

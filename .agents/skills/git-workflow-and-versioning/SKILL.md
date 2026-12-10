@@ -351,6 +351,7 @@ For every commit:
 Before any push to GitHub (`git push`):
 
 - [ ] Run `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` to confirm/sync `web-design-guidelines` before pushing.
+- [ ] Run `npx chrome-devtools-mcp@latest` verification (`npx -y chrome-devtools-mcp@latest --version` to confirm CLI readiness, and `--isolated` DevTools MCP checks via `browser-testing-with-devtools` for browser-facing changes) before pushing.
 
 For every release (anything with consumers):
 
