@@ -27,13 +27,18 @@ this workflow is a Thorough-tier operation by nature.
    copy, assets/metadata, git history, docs. Report every finding with
    file:line and severity.
 
-2. **Security & Universal RLS** — explicitly load `security-hardening`,
-   `security.md`, and `database.md`: run `/security-review` across every
-   endpoint, form, webhook (`HMAC-SHA256` raw-body + replay nonce/timestamp),
-   SSRF egress guard (RFC 1918 + `169.254.169.254`), JWKS/refresh-token
-   reuse revocation, and `/idor-check` on every ID lookup. Verify **Row-Level
-   Security (`ENABLE ROW LEVEL SECURITY`) is enabled on EVERY table** so users
-   can only read and edit their own data.
+2. **Security, Platform Crypto & Universal RLS** — explicitly load `security-hardening`,
+   `modern-web-platform`, `security.md`, and `database.md`: run `/security-review`
+   across every endpoint, form, webhook (`HMAC-SHA256` raw-body + replay
+   nonce/timestamp), SSRF egress guard (RFC 1918 + `169.254.169.254`),
+   JWKS/refresh-token reuse revocation, `/idor-check` on every ID lookup,
+   HTML sanitization (`Sanitizer.setHTML()` / `DOMPurify` parity flags
+   `ALLOW_ARIA_ATTR: false`, `ALLOW_DATA_ATTR: false`, `KEEP_CONTENT: false`),
+   `Clear-Site-Data` on logout, `Partitioned` CHIPS cookies, zero-request
+   Façade embeds, FedCM preference, fresh 96-bit AES-GCM IV + `additionalData`,
+   and no canvas/WebGL fingerprinting. Verify **Row-Level Security (`ENABLE ROW
+   LEVEL SECURITY`) is enabled on EVERY table** so users can only read and
+   edit their own data.
 
 3. **Defensive coding** — explicitly load `defensive-coding` and check
    every mutating endpoint (payments, bookings, orders, form submits) for
@@ -54,16 +59,21 @@ this workflow is a Thorough-tier operation by nature.
    doesn't send, admin endpoints duplicating public logic instead of
    sharing it.
 
-6. **UI/UX design & Web Interface Guidelines** — explicitly load
-   `ui-ux-design`, `ui-ux-design.md`, and `web-design-guidelines`
+6. **UI/UX Craft, Modern Web Platform, Humanizer & Web Interface Guidelines** —
+   explicitly load `ui-ux-design`, `impeccable-craft`, `modern-web-platform`,
+   `humanizer`, `taste-skill`, `ui-ux-design.md`, and `web-design-guidelines`
    (`references/command.md`): run `/design-fingerprint` and the 7-phase
-   `/design-review` across every distinct screen (5 viewports + 50%
-   ultra-wide zoom, APCA contrast, targets `>=24px`/mobile `>=44px`,
-   `>=16px` mobile inputs, `:focus-visible`, compositor-only animations,
-   `prefers-reduced-motion`, `min-w-0` flex truncation, list virtualization
-   `>50` items, Dark Mode `color-scheme: dark`, Windows `<select>`, hydration
-   safety, all 5 UI states). Verify live runtime with `npx chrome-devtools-mcp@latest`
-   (`--isolated` via `browser-testing-with-devtools`).
+   `/design-review` across every distinct screen (5 viewports + 50% ultra-wide
+   zoom, Visitor Mode & `business-kind` discipline, hard craft-floor bans,
+   React `INV2`/`INV3a` zero-effect check, `isImeKeyEvent`, `DEC-2` instant
+   focus paint, `:user-invalid`/`aria-invalid` bridge, `150-300ms`/`300-500ms`
+   loading bounds, `26` `humanizer` AI prose tells, APCA contrast, targets
+   `>=24px`/mobile `>=44px`, `>=16px` mobile inputs, compositor-only animations,
+   `min-w-0` truncation, list virtualization `>50`, Dark Mode, hydration safety,
+   all 5 UI states). Verify live runtime with `npx chrome-devtools-mcp@latest`
+   (`--isolated` via `browser-testing-with-devtools`) and `impeccable-craft`
+   23 product foundations (404, icons, OG tags, `<1,000` line files, DMARC/SPF,
+   `security.txt`, reversible migrations).
 
 7. **Accessibility** — explicitly load `accessibility-chaos-testing` and
    run `/a11y-audit` (static WCAG 2.2 / WAI-ARIA APG sweep) on every screen.

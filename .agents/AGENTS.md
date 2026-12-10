@@ -97,6 +97,11 @@ Every deliverable must pass two strict tests before it is considered finished:
 | E2E Test Strategy & Risk Matrix | `playwright-testing` | `/e2e-test-strategy` |
 | Token Compression & Diff Optimization | `godmode-token-compression` | Ongoing Discipline |
 | Async Tool Execution & Tracing | `godmode-tool-intent-telemetry` | Telemetry Harness |
+| UI Craft Floor, Visitor Modes & 23 Foundations | `impeccable-craft`, `taste-skill` | `/godmode-design`, `/design-review` |
+| Modern Web APIs, Sanitizer, WebCrypto & Popover | `modern-web-platform` | Stage execution / `/audit-system` |
+| Purge AI Prose & Copy Slop (26 Patterns) | `humanizer` | Stage execution / `/audit-system` |
+| **Create Entire System (All Rules/Skills)** | `godmode-orchestrator` + full stack | **`/create-system`** |
+| **Audit Entire Built System End-to-End** | `full-audit` + `impeccable-craft` + `modern-web-platform` + `humanizer` | **`/audit-system`** |
 
 ---
 

@@ -16,11 +16,11 @@ Never optimize on intuition. Differentiate the 4 evidence tiers:
   - Audit all 4 sub-phases: TTFB (<800ms) + Resource Load Delay (<200ms) + Resource Load Duration (<1000ms) + Element Render Delay (<500ms).
   - Preload LCP hero image and font; eliminate render-blocking scripts and CSS `@import`.
 - **INP (Interaction to Next Paint) < 200ms:**
-  - Break up Long Tasks (>50ms) using `requestAnimationFrame`, `setTimeout(..., 0)`, or `scheduler.yield()`.
-  - Avoid layout thrashing (interleaving DOM reads like `offsetHeight` with DOM writes).
-- **CLS (Cumulative Layout Shift) < 0.1:**
-  - Explicit `width` and `height` (or aspect-ratio) on all images, videos, and dynamic embeds.
-  - Reserve placeholder space for dynamic banners and client-rendered components.
+  - Break up Long Tasks (>50ms) using `scheduler.yield()`, `scheduler.postTask()`, or `requestAnimationFrame`; offload heavy CPU/crypto/parsing work to Web Workers.
+  - Avoid layout thrashing (interleaving DOM reads like `offsetHeight` with DOM writes); stabilize CSS text-scale animations on compositor via a `transform: translateZ(0)` wrapper; account for Firefox 129 `transition-behavior: allow-discrete` feature-probe quirks before relying on CSS `@starting-style` exit transitions.
+- **CLS & Perceived Speed:**
+  - Explicit `width` and `height` (or `aspect-ratio`) on all images, videos, and dynamic embeds; apply `unicode-range` font subsetting with `font-display: swap`.
+  - Apply minimum loading-state duration discipline (`150–300ms` delay before showing spinners, `300–500ms` minimum visible hold once shown) so fast responses never flicker.
 
 ## 3. Server Telemetry & Server-Timing Headers
 - Inject structured `Server-Timing` headers into every response:

@@ -13,13 +13,15 @@ describe('WorkflowRegistry (TDD Red -> Green)', () => {
 
   it('should index all workflows in .agents/workflows', () => {
     const allWorkflows = registry.getAllWorkflows();
-    expect(allWorkflows.length).toBeGreaterThanOrEqual(34);
+    expect(allWorkflows.length).toBeGreaterThanOrEqual(36);
     expect(registry.getWorkflow('design-plan')).toBeDefined();
     expect(registry.getWorkflow('design-review')).toBeDefined();
     expect(registry.getWorkflow('system-design')).toBeDefined();
     expect(registry.getWorkflow('load-test')).toBeDefined();
     expect(registry.getWorkflow('web-quality')).toBeDefined();
     expect(registry.getWorkflow('incident-postmortem')).toBeDefined();
+    expect(registry.getWorkflow('create-system')).toBeDefined();
+    expect(registry.getWorkflow('audit-system')).toBeDefined();
   });
 
   it('should find godmode_build workflow with its steps', () => {

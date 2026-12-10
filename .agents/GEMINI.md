@@ -87,6 +87,11 @@ Every deliverable must pass two strict tests before it is considered finished:
 | Network Transport, HTTP/3, gRPC, WebSockets/SSE & Webhooks | `network-transport-and-edge` | Stage execution |
 | Containers, Kubernetes Probes, Terraform/Helm & Progressive Delivery | `cloud-native-iac-and-delivery` | `/devops-deploy` |
 | SRE SLOs, Error Budgets, Incidents, DR & Blameless Postmortems | `sre-incidents-and-postmortems` | `/incident-postmortem` |
+| UI Craft Floor, Visitor Modes & 23 Foundations | `impeccable-craft`, `taste-skill` | `/godmode-design`, `/design-review` |
+| Modern Web APIs, Sanitizer, WebCrypto & Popover | `modern-web-platform` | Stage execution / `/audit-system` |
+| Purge AI Prose & Copy Slop (26 Patterns) | `humanizer` | Stage execution / `/audit-system` |
+| **Create Entire System (All Rules/Skills)** | `godmode-orchestrator` + full stack | **`/create-system`** |
+| **Audit Entire Built System End-to-End** | `full-audit` + `impeccable-craft` + `modern-web-platform` + `humanizer` | **`/audit-system`** |
 
 ---
 
