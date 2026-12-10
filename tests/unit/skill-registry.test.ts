@@ -46,6 +46,9 @@ describe('SkillRegistry (TDD Red -> Green)', () => {
     expect(registry.getSkill('cloud-infrastructure-governance')).toBeDefined();
     expect(registry.getSkill('network-security-mesh')).toBeDefined();
     expect(registry.getSkill('production-process-management')).toBeDefined();
+    expect(registry.getSkill('network-transport-and-edge')).toBeDefined();
+    expect(registry.getSkill('cloud-native-iac-and-delivery')).toBeDefined();
+    expect(registry.getSkill('sre-incidents-and-postmortems')).toBeDefined();
   });
 
   it('should search skills by keyword across name and description', () => {

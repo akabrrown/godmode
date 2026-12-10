@@ -19,6 +19,7 @@ describe('WorkflowRegistry (TDD Red -> Green)', () => {
     expect(registry.getWorkflow('system-design')).toBeDefined();
     expect(registry.getWorkflow('load-test')).toBeDefined();
     expect(registry.getWorkflow('web-quality')).toBeDefined();
+    expect(registry.getWorkflow('incident-postmortem')).toBeDefined();
   });
 
   it('should find godmode_build workflow with its steps', () => {

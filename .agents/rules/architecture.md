@@ -26,8 +26,10 @@ description: Apply when designing a system, choosing architecture, splitting ser
 - **Idempotency Keys:** Every mutation API (`POST /payments`, `POST /orders`) MUST require an `Idempotency-Key` header with 24-hour deduplication stored in Redis.
 - **Transactional Outbox:** Write business entity + outbox event to local DB in a single ACID transaction; relay asynchronously to message broker (Kafka/RabbitMQ/Decaton).
 - **Circuit Breaker Pattern:** Guard remote and third-party APIs with a 3-state circuit breaker (Closed, Open, Half-Open). Fast-fail during cooldown without consuming network threads.
-- **Exponential Backoff with Full Jitter:** Retries must always use randomized jitter ($\text{Sleep} = \text{rand}(0, \, \min(\text{cap}, \, \text{base} \times 2^{\text{attempt}}))$) to prevent thundering herds on recovering servers.
-- **Bulkhead Isolation:** Isolate critical resource pools (checkout, auth) from high-volume non-critical tasks (PDF generation, logging).
+- **Exponential Backoff with Full Jitter & DLQ:** Retries must always use randomized jitter ($\text{Sleep} = \text{rand}(0, \, \min(\text{cap}, \, \text{base} \times 2^{\text{attempt}}))$) strictly on idempotent operations, routing exhausted poison pills to a Dead Letter Queue (DLQ).
+- **Bulkhead Isolation & Backpressure:** Isolate critical resource pools (checkout, auth) from high-volume non-critical tasks (PDF generation, logging) and enforce bounded queue depths + reactive flow control to prevent OOM and GC thrashing.
+- **Concurrency, Locking & Clock Skew:** Use **Optimistic Locking** (`version` / CAS checks) for low-contention updates and **Pessimistic Locking** (`SELECT ... FOR UPDATE` with deterministic lock order) for high-contention invariants. For cross-node coordination (including distributed cron jobs), pair **Distributed Locks** (Redlock/etcd lease) with **monotonic Fencing Tokens** validated by storage so stop-the-world GC pauses or NTP clock skew cannot let zombie writers corrupt state.
+- **Networking, Real-Time & Tail Latency:** Prefer **HTTP/3 (QUIC)** for packet-loss-prone clients, **gRPC + Protobuf** for strict internal RPCs, and **SSE** over WebSockets when updates flow server-to-client only. Cut P99 **tail latency** on idempotent reads using **request hedging** at the P95 threshold.
 
 ## 5. Architectural Deliverables (TDD Spec Standard)
 Every Technical Design Document (TDD) must explicitly include:

@@ -81,6 +81,12 @@ Every deliverable must pass two strict tests before it is considered finished:
 | E2E Test Strategy & Risk Matrix | `playwright-testing` | `/e2e-test-strategy` |
 | Token Compression & Diff Optimization | `godmode-token-compression` | Ongoing Discipline |
 | Async Tool Execution & Tracing | `godmode-tool-intent-telemetry` | Telemetry Harness |
+| High-Scalability System Design | `system-design-architect`, `distributed-database-scaling` | `/system-design` |
+| Load Testing & Performance Benchmarking | `load-testing-and-benchmarking` | `/load-test` |
+| Web Quality & Core Web Vitals Audit | `web-quality-audit`, `core-web-vitals` | `/web-quality` |
+| Network Transport, HTTP/3, gRPC, WebSockets/SSE & Webhooks | `network-transport-and-edge` | Stage execution |
+| Containers, Kubernetes Probes, Terraform/Helm & Progressive Delivery | `cloud-native-iac-and-delivery` | `/devops-deploy` |
+| SRE SLOs, Error Budgets, Incidents, DR & Blameless Postmortems | `sre-incidents-and-postmortems` | `/incident-postmortem` |
 
 ---
 

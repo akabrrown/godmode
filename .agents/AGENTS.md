@@ -87,6 +87,9 @@ Every deliverable must pass two strict tests before it is considered finished:
 | Cloud Infrastructure Governance & Cost Pruning | `cloud-infrastructure-governance` | Stage execution |
 | Zero-Trust Mesh & eBPF Security Policies | `network-security-mesh` | Stage execution |
 | Production Process Management & Zero-Downtime Reload | `production-process-management` | Stage execution |
+| Network Transport, HTTP/3, gRPC, WebSockets/SSE & Webhooks | `network-transport-and-edge` | Stage execution |
+| Containers, Kubernetes Probes, Terraform/Helm & Progressive Delivery | `cloud-native-iac-and-delivery` | `/devops-deploy` |
+| SRE SLOs, Error Budgets, Incidents, DR & Blameless Postmortems | `sre-incidents-and-postmortems` | `/incident-postmortem` |
 | Security Hardening, Auth, OWASP Audit | `godmode-auth-security-hardening` | Preflight & Review |
 | MCP Tool Design & Agent Integration | `godmode-mcp-agent-integration` | Stage execution |
 | Multi-Step Complex Media / Pipeline | `godmode-pipeline-production` | Rule Zero Pipeline |

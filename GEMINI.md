@@ -78,6 +78,9 @@ Every deliverable must pass two strict tests before it is considered finished:
 | Load Testing & Performance Benchmarking | `load-testing-and-benchmarking` | `/load-test` |
 | Web Quality & Core Web Vitals Audit | `web-quality-audit`, `core-web-vitals` | `/web-quality` |
 | Resilience, Circuit Breakers & Rate Limits | `resilience-and-fault-tolerance` | Stage execution |
+| Network Transport, HTTP/3, gRPC, WebSockets/SSE & Webhooks | `network-transport-and-edge` | Stage execution |
+| Containers, Kubernetes Probes, Terraform/Helm & Progressive Delivery | `cloud-native-iac-and-delivery` | `/devops-deploy` |
+| SRE SLOs, Error Budgets, Incidents, DR & Blameless Postmortems | `sre-incidents-and-postmortems` | `/incident-postmortem` |
 | Distributed Tracing & Profiling | `observability-and-profiling` | Stage execution |
 | API Specification & Architecture | `godmode-api-design-blueprints` | Stage execution |
 | Database Schema, Migrations, ORM Performance | `godmode-database-orm-mastery` | Stage execution |

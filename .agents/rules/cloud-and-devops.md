@@ -43,3 +43,19 @@
    - Traffic encryption uses Diffie-Hellman Noise protocol with mutual certificate authentication.
 3. **Full Packet Forensics & Anomaly Inspection (Arkime Standard):**
    - Ingress endpoints handling financial or sensitive PII must log L7 transaction metadata and mirror packets during security alert triggers for post-incident forensic replay.
+
+---
+
+## 4. Containers, Kubernetes, IaC & Progressive Delivery (`cloud-native-iac-and-delivery`)
+
+1. **Docker & Supply Chain:** Build multi-stage distroless/minimal images running as numeric non-root (`USER 65532`), leveraging BuildKit `--mount=type=cache`, committed lockfiles, immutable Git-SHA tags, and CI SBOM/Trivy scans.
+2. **Kubernetes Probes & Shutdown:** Configure separate `startupProbe`, `readinessProbe` (`/readyz` checking dependencies), and lightweight `livenessProbe` (`/healthz` never failing on external third-party APIs), plus a `preStop` sleep hook (`sleep 10`) before `SIGTERM` drain and HPA (`minReplicas >= 2`).
+3. **Progressive Delivery & IaC:** Separate Terraform infra state from Helm/GitOps workloads; validate Helm charts with `values.schema.json` and deploy with `--atomic`. Roll out risky changes via Feature Flags, Blue-Green, or Prometheus-gated Canary (`AnalysisTemplate` auto-rollback). Account for Serverless cold starts and timeout/concurrency limits.
+
+---
+
+## 5. SRE Reliability, Disaster Recovery & Postmortems (`sre-incidents-and-postmortems`)
+
+1. **SLIs, SLOs & Error Budgets:** Define measurable latency/availability SLIs, set explicit 30-day SLO targets, alert on multi-window **Error Budget Burn Rate** (never noisy cause-only alerts), and freeze non-reliability deploys when the budget is exhausted.
+2. **Disaster Recovery & Untested-Backup Rule:** Declare explicit `RPO` and `RTO` per system, automate PITR + geo-redundant immutable backups, and run recurring automated restore drills (protecting against logical deletions in replicated clusters).
+3. **Incidents & Blameless Postmortems (`/incident-postmortem`):** Stabilize first (rollback / kill feature flag / fail over) before debugging; publish a blameless postmortem within 48h containing an exact timeline, systemic root cause, preventive action items, and a failing-then-passing regression test.

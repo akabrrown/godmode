@@ -9,9 +9,7 @@ production deployment — as if real users and real revenue depend on it.
 
 ## Process
 
-1. Load `production-engineering` §Devops and §Reliability & concurrency
-   for the actual checklist (CI/CD gates, IaC, secrets management,
-   rollback path, deployment strategy).
+1. Load `production-engineering` §Devops and §Reliability & concurrency, plus `cloud-native-iac-and-delivery` and `sre-incidents-and-postmortems`, for the full checklist (CI/CD gates, multi-stage non-root Docker, Kubernetes `startup`/`readiness`/`liveness` probes & `preStop` drain, Terraform/Helm `--atomic`, secrets management, Feature Flags, Canary/Blue-Green/Rolling rollback path, RPO/RTO backups, SLO burn-rate alerts).
 2. Load `production-readiness-gate` and run its `/ship` sequence once
    the deployment setup is in place — type-check → lint → build → tests
    → footprint sweep → security review → metadata check → production

@@ -35,7 +35,8 @@ Never optimize on intuition. Differentiate the 4 evidence tiers:
 - **Read/Write Splitting with Lag Safety:** Route mutations to Primary; pin user to Primary for 2 seconds (`pinnedToPrimaryUntil = now + 2000`) before falling back to read replicas.
 - **Edge Caching & ISR:** Use Incremental Static Regeneration (`revalidate = 60-300`) for public pages. Serve 95%+ of traffic from Edge CDN with 0% server CPU.
 
-## 5. Load Testing & Benchmark Gates
+## 5. Load Testing, SLIs/SLOs & Tail Latency Gates
 - Run automated k6 or Artillery load tests before any production release:
   - Assert `http_req_duration: ['p(95)<200', 'p(99)<500']` and `http_req_failed: ['rate<0.01']`.
-  - Test under 3 profiles: Normal Load (steady state), Spike Test (10× surge), and Soak Test (memory leak detection).
+  - Test under 3 profiles: Normal Load (steady state), Spike Test (10× surge), and Soak Test (memory leak & GC pause detection).
+- **SLOs & Tail Latency:** Define explicit 30-day availability/latency SLIs + SLOs, alert only on Error Budget Burn Rate (`>2%` 1h / `>5%` 6h), and mitigate P99 fan-out tail latency with bounded idempotent request hedging.
