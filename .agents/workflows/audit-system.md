@@ -21,7 +21,9 @@ Single command to verify an entire built website, SaaS, or API against **all GOD
 
 ## Phase 2: Full 15-Axis Deep Codebase Audit (`/full-audit`)
 Run the full sweep across all project files (never stop after checking one sample):
-1. **Footprint Elimination (`footprint-elimination`)**: Dead code, TODOs, console logs, generic placeholder identifiers, narration comments, git-history secrets.
+1. **Vertical Peer Benchmark & Footprint Audit (`domain-system-benchmarks`, `footprint-elimination`)**:
+   - Classify the built system into its 1–2 verticals (SaaS, Fintech, E-Commerce/Marketplace, Dev Platform, AI/RAG, Real-Time Collab, Media/Streaming, Booking/Logistics, Health/EdTech, Auth) and flag every violated peer invariant (e.g., mutable balances instead of double-entry ledger, missing GiST exclusion in bookings, dynamic pricing on historical orders, RAG without pre-retrieval tenant ACL filtering) as a **Blocker**.
+   - Check dead code, TODOs, console logs, generic placeholder identifiers, narration comments, git-history secrets.
 2. **Security, Platform Crypto & Universal RLS (`security-hardening`, `security.md`, `modern-web-platform`)**:
    - AuthN/AuthZ + IDOR checks on every endpoint; **Row-Level Security (`ENABLE ROW LEVEL SECURITY`) on EVERY DB table**.
    - Zod boundary validation, SQLi/XSS/SSRF (`169.254.169.254` & RFC 1918 block), `HMAC-SHA256` raw-body webhooks + replay protection.

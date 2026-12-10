@@ -7,7 +7,8 @@ argument-hint: <system-name or requirements>, e.g. "realtime chat 50k DAU" or "g
 
 Architect a high-scale, resilient distributed system for: **$ARGUMENTS**
 
-## Step 1: Requirements & Scope Formulation
+## Step 1: Vertical Benchmark & Scope Formulation
+- **Peer Classification (`domain-system-benchmarks`):** Map the system to its 1–2 primary verticals (SaaS, Fintech, Marketplace/E-Commerce, Dev Platform, AI/RAG, Real-Time Collab, Media/Feed, Booking/Logistics, Health/EdTech, Auth) and adopt all non-negotiable peer invariants from named production systems (e.g., Linear, Stripe, Shopify, Vercel, Claude, Discord, Cal.com).
 - **Functional Requirements:** Core user actions, primary write/read operations.
 - **Non-Functional Requirements:** High availability (99.99%), low latency (p99 < 200ms), eventual vs strong consistency.
 

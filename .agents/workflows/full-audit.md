@@ -22,10 +22,12 @@ this workflow is a Thorough-tier operation by nature.
 
 ## Sweep order
 
-1. **Footprint elimination** — explicitly load the `footprint-elimination`
-   skill and run its `/fingerprint` sweep: code, mobile, backend, design,
-   copy, assets/metadata, git history, docs. Report every finding with
-   file:line and severity.
+1. **Vertical Peer Benchmarks & Footprint Elimination** — explicitly load
+   `domain-system-benchmarks` (enforce all comparable production-system
+   invariants for SaaS, Fintech, E-Commerce, Dev Platforms, AI/RAG, Real-Time,
+   Media, Booking, Health/EdTech, or Auth) and `footprint-elimination` (`/fingerprint`
+   sweep: code, mobile, backend, design, copy, assets/metadata, git history, docs).
+   Report every finding with file:line and severity.
 
 2. **Security, Platform Crypto & Universal RLS** — explicitly load `security-hardening`,
    `modern-web-platform`, `security.md`, and `database.md`: run `/security-review`

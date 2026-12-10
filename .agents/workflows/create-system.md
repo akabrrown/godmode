@@ -20,17 +20,19 @@ Single shortcut command to load and enforce the full **GODMODE OS** stack (archi
 
 ---
 
-## Stage 1: Specification & System Architecture (`/spec-suite` + `/system-design`)
+## Stage 1: Specification, Peer Benchmarking & Architecture (`/spec-suite` + `/system-design`)
 - Ensure the five foundational documents exist (or generate them concisely): **PRD -> TDD -> `DESIGN.md` (9-section) -> App Flow -> Backend Schema**.
-- Load `system-design-architect`, `distributed-database-scaling`, `godmode-api-design-blueprints`, and `godmode-database-orm-mastery`:
+- Load `domain-system-benchmarks`, `system-design-architect`, `distributed-database-scaling`, `godmode-api-design-blueprints`, and `godmode-database-orm-mastery`:
+  - Classify the system's vertical(s) in `domain-system-benchmarks`, record named production peer systems, and enforce every vertical data/locking invariant (e.g., double-entry ledgers for Fintech, GiST exclusion for Booking, ACL-before-retrieval for RAG, atomic inventory + price snapshots for E-Commerce).
   - Define domain boundaries, read/write consistency model, connection pool budget `(CPU * 2) + spindles`, indexing, pagination, and rate limiting.
   - Enforce **Universal RLS (`ENABLE ROW LEVEL SECURITY`)** on every user-scoped table so users can only read/mutate their own rows (`IDOR` protection by design).
   - Plan **Zero-Cost CPU** defaults: ISR `revalidate`, `Server-Timing` headers, edge `Cache-Control`, singletons, `Promise.all()`, zero auth DB calls in public middleware.
 
 ---
 
-## Stage 2: Design Tokens, Visitor Mode & Craft Spec (`/design-plan` + `/godmode-design`)
-- Load `impeccable-craft`, `ui-ux-pro-max`, `taste-skill`, and `ui-ux-design.md`:
+## Stage 2: Design Tokens, Peer Brand Reference & Craft Spec (`/design-plan` + `/godmode-design`)
+- Load `impeccable-craft`, `domain-system-benchmarks` (`brand-design-index.md`), `ui-ux-pro-max`, `taste-skill`, and `ui-ux-design.md`:
+  - Select 2–3 peer brand references from the 134 specs in `brand-design-index.md` (`awesome-design-md-main/design-md/`) matching the system vertical to anchor color restraint, spacing density, and typographic contrast.
   - Classify primary surfaces by **Visitor Mode** (`Persuade`, `Operate`, `Read`, `Experience`) and route aesthetic energy via `business-kind` (`software`, `gaming`, `tech`, `product`, `service`, `place`).
   - Write the canonical 9-section **`DESIGN.md`** (palette in OKLCH/APCA contrast pairs, curated font pairing, spacing/radius/elevation tokens, Cowan `<= 4` decision groups, browser-surface styling `::selection` / `caret-color` / `scrollbar-color`).
   - Lock hard craft bans: zero kickers/eyebrows, zero nested cards, zero equal 3-card grids, zero 1-sided colored bars on rounded boxes, zero emojis as icons, zero AI-cliché fonts or unrequested gradients.

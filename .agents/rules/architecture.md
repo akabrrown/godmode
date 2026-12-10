@@ -31,8 +31,9 @@ description: Apply when designing a system, choosing architecture, splitting ser
 - **Concurrency, Locking & Clock Skew:** Use **Optimistic Locking** (`version` / CAS checks) for low-contention updates and **Pessimistic Locking** (`SELECT ... FOR UPDATE` with deterministic lock order) for high-contention invariants. For cross-node coordination (including distributed cron jobs), pair **Distributed Locks** (Redlock/etcd lease) with **monotonic Fencing Tokens** validated by storage so stop-the-world GC pauses or NTP clock skew cannot let zombie writers corrupt state.
 - **Networking, Real-Time & Tail Latency:** Prefer **HTTP/3 (QUIC)** for packet-loss-prone clients, **gRPC + Protobuf** for strict internal RPCs, and **SSE** over WebSockets when updates flow server-to-client only. Cut P99 **tail latency** on idempotent reads using **request hedging** at the P95 threshold.
 
-## 5. Architectural Deliverables (TDD Spec Standard)
-Every Technical Design Document (TDD) must explicitly include:
+## 5. Architectural Deliverables & Peer Benchmarking (TDD Spec Standard)
+Every Technical Design Document (TDD) must explicitly classify the system into its vertical in `domain-system-benchmarks`, benchmark against comparable production peers, and include:
+- Vertical Benchmark Invariants (e.g., double-entry immutable ledger for Fintech, GiST exclusion ranges for Booking, ACL-before-retrieval for RAG, atomic inventory locks + order price snapshots for E-Commerce).
 - Capacity Planning Calculations (QPS, Storage, Bandwidth, Memory).
 - High-level Mermaid Architecture Diagram.
 - Data Storage, Sharding Key, and Caching Topology.

@@ -52,6 +52,7 @@ describe('SkillRegistry (TDD Red -> Green)', () => {
     expect(registry.getSkill('impeccable-craft')).toBeDefined();
     expect(registry.getSkill('modern-web-platform')).toBeDefined();
     expect(registry.getSkill('humanizer')).toBeDefined();
+    expect(registry.getSkill('domain-system-benchmarks')).toBeDefined();
   });
 
   it('should search skills by keyword across name and description', () => {
