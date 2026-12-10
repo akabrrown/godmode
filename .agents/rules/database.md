@@ -8,7 +8,7 @@ description: SQL, PostgreSQL, distributed database scaling, connection pooling, 
 ## 1. Schema Modeling & Integrity Invariants
 - **Normalization:** Default to 3NF. Denormalize only for a measured read hot-path with documentation.
 - **Standards:** Every table must have: primary key (`uuid` v7 or identity), `created_at`, `updated_at`. Store monetary amounts as integer minor units (cents/pesewas) or `numeric`, never `float`. Timestamps always `timestamptz`.
-- **Database-Enforced Invariants:** Use `NOT NULL`, `CHECK`, `UNIQUE`, and foreign keys with deliberate `ON DELETE (RESTRICT | CASCADE)`. Use partial unique indexes or exclusion constraints (`btree_gist`) to prevent double-booking or overlapping ranges.
+- **Database-Enforced Invariants & Universal RLS:** Use `NOT NULL`, `CHECK`, `UNIQUE`, and foreign keys with deliberate `ON DELETE (RESTRICT | CASCADE)`. Use partial unique indexes or exclusion constraints (`btree_gist`) to prevent double-booking or overlapping ranges. **Enable Row-Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`) on EVERY table** with explicit ownership policies (`auth.uid() = user_id` or tenant scope) across `SELECT`, `INSERT`, `UPDATE`, and `DELETE` so users can only read and edit their own data.
 - **Auditing & Soft Deletes:** Audit tables are strictly append-only. Soft-delete (`deleted_at`) only where legal or business recovery requires it.
 
 ## 2. Indexing Strategy & EXPLAIN Verification

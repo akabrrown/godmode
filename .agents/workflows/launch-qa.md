@@ -127,6 +127,21 @@ findings as a checklist: pass / fail with file:line / not applicable.
     against `ui-ux-design`'s mobile-first section for the fuller rule
     set this check is the final verification of.
 
+21. **Privacy Policy, Terms & Third-Party Service Disclosure** — real
+    `/privacy` and `/terms` pages exist, linked visibly on both the
+    **sign-up screen** AND inside **Settings**, accurately listing every
+    third-party service/SDK the codebase sends data to.
+
+22. **Zero Pre-Consent Tracking + Equal Accept/Reject Parity** — verify
+    via DevTools Network/Storage that zero analytics scripts, tracking
+    pixels, or session replay tools load or fire until the user taps
+    **Accept**; confirm **Reject** is equally prominent and one-tap.
+
+23. **Universal RLS & One-Tap Subscription Cancel** — verify Row-Level
+    Security is enabled on **every** table (`auth.uid() = user_id`),
+    recurring price + renewal date + cancellation instructions appear
+    next to Subscribe buttons, and **one-tap Cancel** works in Settings.
+
 ## Report format
 
 ```

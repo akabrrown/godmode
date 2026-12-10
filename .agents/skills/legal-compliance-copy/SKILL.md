@@ -43,16 +43,24 @@ product does, which is a real compliance risk, not just a design smell.
 
 ## Consent flow footprints
 
-- Pre-ticked consent checkboxes (invalid under most modern consent
-  frameworks — consent must be an affirmative act).
-- A "reject all" option that's visually harder to find or use than
-  "accept all" — asymmetric friction is a recognized dark pattern, not
-  neutral design.
-- Consent bundled — a single checkbox covering multiple distinct
-  purposes (marketing email AND analytics AND third-party sharing) that
-  should be separable.
-- No accessible way to withdraw consent later that's as easy as giving
-  it initially.
+- **Zero pre-consent tracking:** NEVER load, initialize, or fire analytics, advertising pixels, or session replay SDKs (e.g., GA4, PostHog, Mixpanel, Meta Pixel, Hotjar, FullStory, Sentry Replay) until the user taps **Accept**. Gate script/SDK initialization strictly behind persisted affirmative consent.
+- **Equal-tap Reject parity:** Provide a **Reject** button that is just as visible, accessible, and easy to tap (`1 tap`, equal visual weight/size/contrast) as **Accept** — asymmetric friction is an unlawful dark pattern.
+- Pre-ticked consent checkboxes (invalid under modern consent frameworks — consent must be an affirmative act).
+- Consent bundled — a single checkbox covering multiple distinct purposes (marketing email AND analytics AND third-party sharing) that should be separable.
+- No accessible way to withdraw consent later in Settings that is as easy as giving it initially.
+
+## Mandatory App Surface & Billing Protections (Anti-Lawsuit Checklist)
+
+1. **Privacy Policy & Terms Placement + Subprocessor Inventory:**
+   - Dedicated `/privacy` and `/terms` pages MUST exist (no dead links or boilerplate).
+   - Link **both** Privacy Policy and Terms directly on the **sign-up screen** AND inside **Settings**.
+   - Enumerate **every third-party service/SDK** the application actually sends user data to (verified against `package.json`, auth, payment, analytics, email, storage, and AI/LLM providers).
+2. **Database Row-Level Security (RLS) on Every Table:**
+   - Enable RLS (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`) on **every** database table.
+   - Define explicit `SELECT`, `INSERT`, `UPDATE`, and `DELETE` policies verifying ownership (`auth.uid() = user_id` or tenant scope) so users can only read and edit their own data.
+3. **Subscription Clarity & One-Tap Cancellation (Click-to-Cancel):**
+   - Directly next to every **Subscribe / Upgrade** button, display: recurring **price**, next **renewal date** (or billing cycle), and **how to cancel**.
+   - Provide a **one-tap Cancel** control directly inside **Settings** (canceling must never require more clicks/steps, phone calls, or emails than signing up).
 
 ## Data subject rights — implementation, not just policy text
 

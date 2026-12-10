@@ -60,10 +60,11 @@ Every field reduces conversion. For each field, ask:
 - Use smart defaults
 - Pre-fill when possible
 
-### 4. Remove Uncertainty
+### 4. Remove Uncertainty & Legal Links
 - Clear expectations ("Takes 30 seconds")
 - Show what happens after signup
 - No surprises (hidden requirements, unexpected steps)
+- Link **both Privacy Policy (`/privacy`) and Terms (`/terms`)** visibly on the sign-up screen (and mirror both inside **Settings**), listing every third-party service receiving user data without pre-ticked marketing boxes.
 
 ---
 

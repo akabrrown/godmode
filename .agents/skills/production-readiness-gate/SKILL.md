@@ -63,6 +63,14 @@ until every gate is green.
 
 - Is every protected action authorized server-side against the actual
   record ID, not just "is this user logged in"?
+- Is Row-Level Security (RLS) enabled on **every** database table so users
+  can only read and edit their own data?
+- Are Privacy Policy and Terms pages linked on both Sign-Up and Settings,
+  listing every third-party service the app sends data to?
+- Are analytics, pixels, and session replay completely blocked until the
+  user taps **Accept**, with an equally easy **Reject** button?
+- Do subscribe buttons show recurring price, renewal date, and how to
+  cancel, with a **one-tap Cancel** inside Settings?
 - Is any secret reachable from client-visible code or a public repo?
 - Is every mutation endpoint rate-limited per-user and per-IP?
 - Would changing an ID in the request (IDOR) expose someone else's data?

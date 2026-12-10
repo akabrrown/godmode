@@ -180,3 +180,4 @@ Before concluding UI feature work, audit the live interface across 5 viewports:
 - **1440px (Desktop)**: Baseline desktop composition.
 - **1920px / 50% zoom (Ultra-Wide)**: Max-width content containers prevent overstretched lines.
 - **WCAG 2.2 AA & APCA**: Contrast preferred per APCA, visible `:focus-visible` rings, logical keyboard order, zero console/hydration errors.
+- **Compliance & Billing UX**: Link Privacy Policy & Terms on both Sign-Up and Settings (listing all third-party services); NEVER load analytics/pixels/session replay before clicking **Accept** and provide an equal-prominence **Reject** button; display price, renewal date, and cancellation method next to Subscribe buttons plus a one-tap **Cancel** in Settings.

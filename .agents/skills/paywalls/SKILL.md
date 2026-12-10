@@ -40,10 +40,11 @@ Before providing recommendations, understand:
 - Easy to upgrade when ready
 - Don't make them hunt for pricing
 
-### 4. Respect the No
+### 4. Respect the No & Click-to-Cancel Compliance
 - Don't trap or pressure
 - Make it easy to continue free
 - Maintain trust for future conversion
+- **Subscription Transparency & One-Tap Cancel:** Right next to every **Subscribe / Upgrade** button, explicitly display the recurring **price**, **renewal date**, and **how to cancel**. Inside **Settings / Billing**, provide a genuine **one-tap Cancel** action (never harder than sign-up) with instant confirmation.
 
 ---
 
