@@ -53,6 +53,14 @@ describe('SkillRegistry (TDD Red -> Green)', () => {
     expect(registry.getSkill('modern-web-platform')).toBeDefined();
     expect(registry.getSkill('humanizer')).toBeDefined();
     expect(registry.getSkill('domain-system-benchmarks')).toBeDefined();
+    expect(registry.getSkill('motion-doctrine')).toBeDefined();
+    expect(registry.getSkill('cut-the-curve')).toBeDefined();
+    expect(registry.getSkill('seam-craft')).toBeDefined();
+    expect(registry.getSkill('captions-overlay')).toBeDefined();
+    expect(registry.getSkill('oversized-cursor')).toBeDefined();
+    expect(registry.getSkill('reverse-any-video')).toBeDefined();
+    expect(registry.getSkill('style-sampling')).toBeDefined();
+    expect(registry.getSkill('slideshow')).toBeDefined();
   });
 
   it('should search skills by keyword across name and description', () => {

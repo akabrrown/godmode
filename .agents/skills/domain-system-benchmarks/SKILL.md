@@ -1,6 +1,6 @@
 ---
 name: domain-system-benchmarks
-description: Reference architecture, data-integrity, scale, security, UX, and visual design benchmarks mapped to well-recognized real-world production systems across 10 software verticals and 134 brand DESIGN.md specifications. Use when designing, building (`/create-system`, `/system-design`), or auditing (`/audit-system`, `/full-audit`) any system so it matches or beats best-in-class peers of the same kind.
+description: Reference architecture, data-integrity, scale, security, UX, and visual design benchmarks mapped to well-recognized real-world production systems across 14 software verticals and 134 brand DESIGN.md specifications. Use when designing, building (`/create-system`, `/system-design`), or auditing (`/audit-system`, `/full-audit`) any system so it matches or beats best-in-class peers of the same kind.
 ---
 
 # Domain System Benchmarks — Production Reference Library
@@ -127,13 +127,56 @@ Do not design or audit complex systems against generic checklists alone. Classif
 
 ---
 
+## 11. Programmatic Video, Motion Systems & Deterministic Rendering
+**Benchmark Systems:** HyperFrames (`hyperframes-main`), Remotion, Motion Canvas, After Effects Scripting
+- **Visual & Motion Benchmarks (`design-md` + HyperFrames):** `linear.app`, `vercel`, `figma`, `stripe`, plus HyperFrames `motion-doctrine` / `cut-the-curve` / `seam-craft`
+- **Deterministic Frame & Continuity Invariants:**
+  - **Frame-Grid Exactness:** Author cut timestamps as `frame / fps` (rounded cleanly, e.g., `2.766666`, keeping NTSC fractional `30000/1001` exact) and register one paused root timeline on `window.__timelines` — zero `Date.now()`, unseeded `Math.random()`, or render-time network fetches.
+  - **Vector Law & Seam Gate (`ledger.json`):** Maintain a single dominant motion current (`LEFT` by default), cut mid-motion with mirrored eases (`power4.in` + `power4.out`) matching X/Y/Z axis & `d(scale)/dt` velocity sign (never receding exit → grow-from-small entry), assign non-overlapping ping-pong `data-track-index` tracks across seams, and verify via `seam-gate.mjs verify`.
+  - **Stage Ground & Sustained Performance:** Always paint `#root` with an opaque background (`var(--canvas-deep, var(--canvas, #000))`) so summed-opacity `< 1` transitions never flash white. Ban idle sine wobble loops; reserve `0.3–0.75s` stillness before major payoffs; place captions as an overlay on true `H/2` center (rail-first, scarce behind-subject embed).
+  - **Verification:** Run `hyperframes lint`, `hyperframes check` (headless Chrome runtime/WCAG gate), and clock-ahead CI (`test-clock-ahead.mjs`) for date-free determinism.
+
+---
+
+## 12. Generative AI Studios, Multi-Provider Proxies & Desktop Local Inference
+**Benchmark Systems:** Open Generative AI (`Open-Generative-AI-main`), ComfyUI Web, Runway Web Studio, Luma Dream Machine, Krea
+- **Visual Design Benchmarks (`design-md`):** `runwayml`, `midjourney`, `elevenlabs`, `suno`, `openai`, `v0`, `replicate`, `huggingface`
+- **Architecture & Isolation Invariants:**
+  - **Provider-Normalized Async Pipeline:** Separate submit (`POST`) returning `request_id` from normalized status polling/webhooks (`outputs[0]` → unified `url` field), and drive dynamic model parameter controls strictly from explicit per-model schema enums (`models.js` / catalog).
+  - **Proxy & Header Hardening:** Route third-party AI APIs through server-side rewrites/proxies with explicit `Content-Security-Policy` subdomain allowlists (`connect-src`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Referrer-Policy`. Never log BYOK API keys in console or telemetry.
+  - **Desktop Electron + Local GPU Fallback:** Lock Chromium windows with `webSecurity: true`, `contextIsolation: true`, `nodeIntegration: false`, and deny `setWindowOpenHandler` popups (`shell.openExternal` only for vetted URLs). Resolve local inference binaries (`sd-cli` / `Wan2GP`) lazily inside `app.whenReady()` so missing GPUs/weights degrade cleanly with clear dialog feedback rather than crashing boot.
+
+---
+
+## 13. Real-Time Voice AI, Multimodal Agents & Avatar Streaming
+**Benchmark Systems:** Open-LLM-VTuber (`Open-LLM-VTuber-main`), OpenAI Realtime Voice, Hume EVI, LiveKit Voice Agents
+- **Visual Design Benchmarks (`design-md`):** `character`, `elevenlabs`, `claude`, `discord`-grade voice rooms (`slack`, `loom`)
+- **Latency & Streaming Invariants (`< 500ms` Budget):**
+  - **Voice Pipeline Budget:** Target `< 500ms` end-to-end turn latency (`Silero VAD → streaming ASR → sentence-chunked LLM → streaming TTS → Live2D/avatar lip-sync frames`). Never block the async FastAPI/WebSocket event loop with synchronous inference or disk I/O.
+  - **Interruption & Connection Hygiene:** Support real-time barge-in / voice interruption cancellation without audio echo feedback loops; isolate per-connection engine state (`ServiceContext` DI) and guarantee teardown (`_cleanup_failed_connection`) on every WebSocket drop or failure.
+  - **Offline-First & Config Parity:** Keep core ASR/LLM/TTS functional offline via local engines (`Sherpa-ONNX`, `Faster-Whisper`, `Ollama`, `MeloTTS`/`Piper`), treat cloud GPU/APIs as optional fallback adapters, validate multi-locale YAML configs through strict Pydantic models, and update all localized config templates together.
+
+---
+
+## 14. Quant Research, Algorithmic Trading & Broker Execution Platforms
+**Benchmark Systems:** Vibe-Trading (`Vibe-Trading-main`), QuantConnect, Interactive Brokers TWS/Gateway, Alpaca, Binance Execution
+- **Visual Design Benchmarks (`design-md`):** `binance`, `coinbase`, `kraken`, `stripe`, `mercury`, `clickhouse`, `palantir`
+- **Safety, Execution & Research Integrity Invariants (Fail-Closed):**
+  - **Read-Only Default & Paper/Live Structural Isolation:** Default all broker profiles to read-only (`*.readonly`). Separate Paper sandbox host/port structurally from Live execution — paper capabilities never imply live write authority.
+  - **Mandatory Order Gate, Mandate & Kill-Switch:** Every order placement must pass deterministic pre-trade mandate limits, symbol/size risk checks, and a fail-closed global kill-switch tested by automated safety suites (`test_sdk_order_gate`, `test_mandate_enforcement`, `test_killswitch_blocks_orders`, `test_readonly_default`).
+  - **Keyring Secrets & Non-Loopback Auth:** Store broker credentials strictly in the OS keyring/vault referenced by opaque `connection_id` — never paste keys into chat prompts, shell args, or MCP payloads. Enforce `API_AUTH_KEY` on any API/Web server bound beyond loopback.
+  - **Untrusted Strategy Subprocess Sandbox & MCP Trust:** Strip LLM keys, API bearer tokens, shell-tool opt-ins, and live broker secrets from generated backtest subprocess environments by default. Reject caller-injected external MCP commands/URLs/envs without explicit operator opt-in.
+  - **Zero-Lookahead & Exchange Microstructure Fidelity:** Enforce automated `lookahead` and `alpha_purity` tests, model exact exchange rules (T+1/T+2 settlement bars, board lots, tick grids, daily price-limit circuit bands, short-sale bans, local fee/tax stacks, DST timezone preservation), and log immutable audit ledgers for every trade action and reconciliation.
+
+---
+
 ## Mandatory Usage Protocol
 
 ### When Building (`/create-system` or `/system-design`)
-1. Identify the system's **1–2 primary verticals** from Sections 1–10 above.
+1. Identify the system's **1–2 primary verticals** from Sections 1–14 above.
 2. Name the **exact benchmark peers** in the TDD and copy every **Data, Concurrency, Security, and UX Invariant** listed for that vertical into acceptance criteria + failing TDD tests.
 3. Open [brand-design-index.md](./references/brand-design-index.md), select **2–3 peer brand `DESIGN.md` references** in `awesome-design-md-main/design-md/<brand>/DESIGN.md` (when present locally), and use them to anchor palette restraint, typography hierarchy, and density inside your project's 9-section `DESIGN.md`.
 
 ### When Auditing (`/audit-system` or `/full-audit`)
-1. Classify the target app into its vertical(s) from Sections 1–10.
-2. Flag every missing vertical invariant (e.g., mutable balance update instead of double-entry ledger in Fintech; missing GiST range exclusion in Booking; missing tenant filter before vector ranking in RAG; dynamic product prices on historical orders in E-Commerce) as a **Blocker** or **High** finding in the scorecard.
+1. Classify the target app into its vertical(s) from Sections 1–14.
+2. Flag every missing vertical invariant (e.g., mutable balance update instead of double-entry ledger in Fintech; missing GiST range exclusion in Booking; missing tenant filter before vector ranking in RAG; dynamic product prices on historical orders in E-Commerce; un-gated broker write or leaked secrets in Trading subprocesses; opaque `#root` omitted or idle wobble in Video rendering) as a **Blocker** or **High** finding in the scorecard.

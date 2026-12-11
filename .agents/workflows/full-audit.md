@@ -24,8 +24,10 @@ this workflow is a Thorough-tier operation by nature.
 
 1. **Vertical Peer Benchmarks & Footprint Elimination** — explicitly load
    `domain-system-benchmarks` (enforce all comparable production-system
-   invariants for SaaS, Fintech, E-Commerce, Dev Platforms, AI/RAG, Real-Time,
-   Media, Booking, Health/EdTech, or Auth) and `footprint-elimination` (`/fingerprint`
+   invariants across all 14 verticals: SaaS, Fintech, E-Commerce, Dev Platforms,
+   AI/RAG, Real-Time, Media, Booking, Health/EdTech, Auth, Video Rendering /
+   `motion-doctrine`, Generative AI Studios, Voice/Avatar Agents, Quant/Broker
+   Trading) and `footprint-elimination` (`/fingerprint`
    sweep: code, mobile, backend, design, copy, assets/metadata, git history, docs).
    Report every finding with file:line and severity.
 

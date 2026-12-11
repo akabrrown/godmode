@@ -40,3 +40,4 @@ Never optimize on intuition. Differentiate the 4 evidence tiers:
   - Assert `http_req_duration: ['p(95)<200', 'p(99)<500']` and `http_req_failed: ['rate<0.01']`.
   - Test under 3 profiles: Normal Load (steady state), Spike Test (10× surge), and Soak Test (memory leak & GC pause detection).
 - **SLOs & Tail Latency:** Define explicit 30-day availability/latency SLIs + SLOs, alert only on Error Budget Burn Rate (`>2%` 1h / `>5%` 6h), and mitigate P99 fan-out tail latency with bounded idempotent request hedging.
+- **Voice, Media & Local Inference Latency:** Real-time voice/avatar pipelines (`VAD → ASR → LLM → TTS`) MUST budget `< 500ms` end-to-end with zero blocking synchronous calls on async event loops; initialize local GPU/binary inference paths lazily after startup so missing hardware never crashes or stalls launch.

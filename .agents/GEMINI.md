@@ -91,6 +91,7 @@ Every deliverable must pass two strict tests before it is considered finished:
 | Modern Web APIs, Sanitizer, WebCrypto & Popover | `modern-web-platform` | Stage execution / `/audit-system` |
 | Purge AI Prose & Copy Slop (26 Patterns) | `humanizer` | Stage execution / `/audit-system` |
 | Vertical System & 134 Brand Benchmarks | `domain-system-benchmarks` | `/create-system`, `/system-design`, `/audit-system` |
+| Video Motion Doctrine, Seams & Interactive Decks | `motion-doctrine`, `cut-the-curve`, `seam-craft`, `captions-overlay`, `oversized-cursor`, `slideshow`, `reverse-any-video`, `style-sampling` | Rule Zero Video Pipeline |
 | **Create Entire System (All Rules/Skills)** | `godmode-orchestrator` + full stack | **`/create-system`** |
 | **Audit Entire Built System End-to-End** | `full-audit` + `impeccable-craft` + `modern-web-platform` + `humanizer` | **`/audit-system`** |
 
